@@ -1,0 +1,45 @@
+name: Yaku
+options:
+  bundleIdPrefix: jp.jgv.carahub
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.0"
+targets:
+  Yaku:
+    type: application
+    platform: macOS
+    sources:
+      - path: Yaku
+        excludes:
+          - Resources/**
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: jp.jgv.carahub.yaku
+        PRODUCT_NAME: Yaku
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_FILE: Yaku/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Yaku/Yaku.entitlements
+        GENERATE_INFOPLIST_FILE: false
+        LD_RUNPATH_SEARCH_PATHS: "@executable_path/../Frameworks"
+        ENABLE_HARDENED_RUNTIME: true
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: B2APCW67VN
+        COMBINE_HIDPI_IMAGES: true
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_EMIT_LOC_STRINGS: false
+    info:
+      path: Yaku/Info.plist
+      properties:
+        CFBundleDisplayName: "Yaku!"
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSMinimumSystemVersion: "15.0"
+        LSUIElement: true
+        NSHighResolutionCapable: true
+        NSHumanReadableCopyright: "Copyright © Yaku!"

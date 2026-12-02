@@ -1,0 +1,393 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0B19FCED07D7F1908D290780 /* VisionOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ECF4C7D428141C5C019272B /* VisionOCR.swift */; };
+		1022626CE4C312B406BDEAD2 /* ScreenPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAE22E53B8C719C6B7C19027 /* ScreenPermission.swift */; };
+		168B6DFA50C59C5518F80589 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F25E981FC2FA76296FD891 /* StatusBarController.swift */; };
+		3D97683ACB22FD874AC68193 /* ResultPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C7788653FBA4B1DBD7F44C0 /* ResultPanel.swift */; };
+		6C96807490D4BB2B1D89E503 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7997A45E4B1C9BF9234883FF /* HotkeyManager.swift */; };
+		7ED92EFF369554D0480CDD03 /* AppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE63073383F81B0A4A5F6316 /* AppController.swift */; };
+		8E7662DC2FDD3215CD6F32EE /* ResultWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D67B4D00253C3F21688B2D0F /* ResultWindowController.swift */; };
+		90855F9181293F9E0FEFB2CF /* LaunchAtLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 465BAC649552E352E7441FB7 /* LaunchAtLogin.swift */; };
+		9696212430420174A5B25C24 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = C187634773E209B3D77A6930 /* AppState.swift */; };
+		A52FD303EC97B94FEF873B64 /* RegionSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F940C807E1846C10F062EF7 /* RegionSelector.swift */; };
+		B57516F2ACBB96ACFBA64B8B /* ScreenCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC47E39AF5E29BE392075C8 /* ScreenCaptureService.swift */; };
+		B9256673438A75E8A1343D1E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3C7F5DE84199CFBB1E76E20 /* Assets.xcassets */; };
+		D42A65D3A0DBD7D93DBFE387 /* YakuApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BAED5E8478D5556CC8193AB /* YakuApp.swift */; };
+		F76AD54A95B379D7AC71F036 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61C68804F9371934A6D4690 /* Brand.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		18D4B61A5B8745DEE04F3401 /* Yaku.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Yaku.entitlements; sourceTree = "<group>"; };
+		3BAED5E8478D5556CC8193AB /* YakuApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YakuApp.swift; sourceTree = "<group>"; };
+		465BAC649552E352E7441FB7 /* LaunchAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLogin.swift; sourceTree = "<group>"; };
+		490109623C37F1B66B82EAB0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		4C7788653FBA4B1DBD7F44C0 /* ResultPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultPanel.swift; sourceTree = "<group>"; };
+		678AC513D71B3C834A911296 /* Yaku.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Yaku.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7997A45E4B1C9BF9234883FF /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
+		7ECF4C7D428141C5C019272B /* VisionOCR.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionOCR.swift; sourceTree = "<group>"; };
+		7F940C807E1846C10F062EF7 /* RegionSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionSelector.swift; sourceTree = "<group>"; };
+		B3C7F5DE84199CFBB1E76E20 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C187634773E209B3D77A6930 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
+		C61C68804F9371934A6D4690 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
+		CE63073383F81B0A4A5F6316 /* AppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppController.swift; sourceTree = "<group>"; };
+		CFC47E39AF5E29BE392075C8 /* ScreenCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureService.swift; sourceTree = "<group>"; };
+		D1F25E981FC2FA76296FD891 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
+		D67B4D00253C3F21688B2D0F /* ResultWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultWindowController.swift; sourceTree = "<group>"; };
+		DAE22E53B8C719C6B7C19027 /* ScreenPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenPermission.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1E15F76A1C50ACECC6C13CB9 = {
+			isa = PBXGroup;
+			children = (
+				66082C020E984223DB546E1D /* Yaku */,
+				E1EB43A0B2D13ECED86C717C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3D3A98EDEC7E45E3EB48FF4C /* OCR */ = {
+			isa = PBXGroup;
+			children = (
+				7ECF4C7D428141C5C019272B /* VisionOCR.swift */,
+			);
+			path = OCR;
+			sourceTree = "<group>";
+		};
+		4224B183B5A98078086A58DF /* Hotkey */ = {
+			isa = PBXGroup;
+			children = (
+				7997A45E4B1C9BF9234883FF /* HotkeyManager.swift */,
+			);
+			path = Hotkey;
+			sourceTree = "<group>";
+		};
+		66082C020E984223DB546E1D /* Yaku */ = {
+			isa = PBXGroup;
+			children = (
+				DB275DF2E750DE4DB25CA304 /* Capture */,
+				4224B183B5A98078086A58DF /* Hotkey */,
+				3D3A98EDEC7E45E3EB48FF4C /* OCR */,
+				BC658C5B9B54447D7B2FE11E /* UI */,
+				CE63073383F81B0A4A5F6316 /* AppController.swift */,
+				C187634773E209B3D77A6930 /* AppState.swift */,
+				B3C7F5DE84199CFBB1E76E20 /* Assets.xcassets */,
+				C61C68804F9371934A6D4690 /* Brand.swift */,
+				490109623C37F1B66B82EAB0 /* Info.plist */,
+				465BAC649552E352E7441FB7 /* LaunchAtLogin.swift */,
+				18D4B61A5B8745DEE04F3401 /* Yaku.entitlements */,
+				3BAED5E8478D5556CC8193AB /* YakuApp.swift */,
+			);
+			path = Yaku;
+			sourceTree = "<group>";
+		};
+		BC658C5B9B54447D7B2FE11E /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				4C7788653FBA4B1DBD7F44C0 /* ResultPanel.swift */,
+				D67B4D00253C3F21688B2D0F /* ResultWindowController.swift */,
+				D1F25E981FC2FA76296FD891 /* StatusBarController.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		DB275DF2E750DE4DB25CA304 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				7F940C807E1846C10F062EF7 /* RegionSelector.swift */,
+				CFC47E39AF5E29BE392075C8 /* ScreenCaptureService.swift */,
+				DAE22E53B8C719C6B7C19027 /* ScreenPermission.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		E1EB43A0B2D13ECED86C717C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				678AC513D71B3C834A911296 /* Yaku.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B97B31D252B75F59030329B6 /* Yaku */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BCE06625EC66DFC63464FF2E /* Build configuration list for PBXNativeTarget "Yaku" */;
+			buildPhases = (
+				47319021DD0ACDC412F3A2B4 /* Sources */,
+				CDFBFE3BDA74D18149274470 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Yaku;
+			packageProductDependencies = (
+			);
+			productName = Yaku;
+			productReference = 678AC513D71B3C834A911296 /* Yaku.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		19C0E6BC8E7E78745834A894 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					B97B31D252B75F59030329B6 = {
+						DevelopmentTeam = B2APCW67VN;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 90727CCC5B72CC16B1F800D4 /* Build configuration list for PBXProject "Yaku" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1E15F76A1C50ACECC6C13CB9;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E1EB43A0B2D13ECED86C717C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B97B31D252B75F59030329B6 /* Yaku */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CDFBFE3BDA74D18149274470 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9256673438A75E8A1343D1E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		47319021DD0ACDC412F3A2B4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7ED92EFF369554D0480CDD03 /* AppController.swift in Sources */,
+				9696212430420174A5B25C24 /* AppState.swift in Sources */,
+				F76AD54A95B379D7AC71F036 /* Brand.swift in Sources */,
+				6C96807490D4BB2B1D89E503 /* HotkeyManager.swift in Sources */,
+				90855F9181293F9E0FEFB2CF /* LaunchAtLogin.swift in Sources */,
+				A52FD303EC97B94FEF873B64 /* RegionSelector.swift in Sources */,
+				3D97683ACB22FD874AC68193 /* ResultPanel.swift in Sources */,
+				8E7662DC2FDD3215CD6F32EE /* ResultWindowController.swift in Sources */,
+				B57516F2ACBB96ACFBA64B8B /* ScreenCaptureService.swift in Sources */,
+				1022626CE4C312B406BDEAD2 /* ScreenPermission.swift in Sources */,
+				168B6DFA50C59C5518F80589 /* StatusBarController.swift in Sources */,
+				0B19FCED07D7F1908D290780 /* VisionOCR.swift in Sources */,
+				D42A65D3A0DBD7D93DBFE387 /* YakuApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		65E0FD34B619B46DB5CF1A9E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		942FBF60BAFA8EB9F022FC81 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Yaku/Yaku.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = B2APCW67VN;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Yaku/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.jgv.carahub.yaku;
+				PRODUCT_NAME = Yaku;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Release;
+		};
+		C017167057E213E8877F026E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D728206373258EACB3D47956 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Yaku/Yaku.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = B2APCW67VN;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Yaku/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = jp.jgv.carahub.yaku;
+				PRODUCT_NAME = Yaku;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		90727CCC5B72CC16B1F800D4 /* Build configuration list for PBXProject "Yaku" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				65E0FD34B619B46DB5CF1A9E /* Debug */,
+				C017167057E213E8877F026E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BCE06625EC66DFC63464FF2E /* Build configuration list for PBXNativeTarget "Yaku" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D728206373258EACB3D47956 /* Debug */,
+				942FBF60BAFA8EB9F022FC81 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 19C0E6BC8E7E78745834A894 /* Project object */;
+}
