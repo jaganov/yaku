@@ -39,7 +39,7 @@ Then drag **Yaku** into Applications, enable Screen Recording, quit and reopen. 
 - **Type & translate** — paste or type text without a screenshot
 - **Clipboard image** — translate an image already on the pasteboard
 - **Live status** — Shot → Read → Translate, with a banner for every step
-- **Languages** — target is explicit (JA / EN / RU); source is Auto, with a manual override
+- **Languages** — From / To are explicit (JA / EN / RU)
 - **Local-first / offline** — no API keys, no account, no network calls for translate
 
 ## Stack
@@ -76,7 +76,7 @@ Builds Debug, installs `/Applications/Yaku.app`, and launches it. Allow Screen R
 | Capture & translate | **⌃⌥⌘T** or menubar |
 | Type / paste & translate | **⌃⌥⌘Y** or *Type & Translate…* |
 | Cancel selection | **Esc** |
-| Source language | **From** Auto / JA / EN / RU |
+| Source language | **From** JA / EN / RU |
 | Target language | **To** JA / EN / RU |
 | Fix OCR, retranslate | Edit text → **⌘↩** |
 | Copy translation | *Copy* or *Auto-copy* |

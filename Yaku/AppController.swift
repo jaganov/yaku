@@ -123,8 +123,7 @@ final class AppController {
         do {
             let text = try await VisionOCR.recognizeText(
                 in: image,
-                languages: state.ocrLanguages,
-                detectLanguage: state.detectsLanguageForOCR
+                languages: state.ocrLanguages
             )
             state.finishRecognizing(text)
         } catch {

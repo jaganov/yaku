@@ -16,8 +16,7 @@ enum VisionOCRError: LocalizedError {
 enum VisionOCR {
     static func recognizeText(
         in image: CGImage,
-        languages: [String] = ["ja-JP", "en-US", "ru-RU"],
-        detectLanguage: Bool = true
+        languages: [String] = ["ja-JP", "en-US", "ru-RU"]
     ) async throws -> String {
         try await withCheckedThrowingContinuation { continuation in
             let request = VNRecognizeTextRequest { request, error in
@@ -36,7 +35,7 @@ enum VisionOCR {
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = true
             request.recognitionLanguages = languages
-            request.automaticallyDetectsLanguage = detectLanguage
+            request.automaticallyDetectsLanguage = false
 
             let handler = VNImageRequestHandler(cgImage: image, options: [:])
             DispatchQueue.global(qos: .userInitiated).async {

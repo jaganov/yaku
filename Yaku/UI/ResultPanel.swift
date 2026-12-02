@@ -92,46 +92,38 @@ struct ResultPanel: View {
     }
 
     private var languageRow: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack(spacing: 8) {
-                Text("From")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                Picker("From", selection: $state.sourceLanguage) {
-                    ForEach(SourceChoice.allCases) { choice in
-                        Text(choice.short).tag(choice)
-                    }
+        HStack(spacing: 8) {
+            Text("From")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Picker("From", selection: $state.sourceLanguage) {
+                ForEach(TextLanguage.allCases) { lang in
+                    Text(lang.short).tag(lang)
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .frame(width: 248)
-                .help("Auto detects the source. Pick a language when the guess is wrong.")
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(width: 156)
+            .help("Language of the source text")
 
-                Spacer(minLength: 8)
+            Spacer(minLength: 8)
 
-                Image(systemName: "arrow.right")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(.tertiary)
+            Image(systemName: "arrow.right")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.tertiary)
 
-                Text("To")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
-                Picker("To", selection: $state.targetLanguage) {
-                    ForEach(TextLanguage.allCases) { lang in
-                        Text(lang.short).tag(lang)
-                    }
+            Text("To")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            Picker("To", selection: $state.targetLanguage) {
+                ForEach(TextLanguage.allCases) { lang in
+                    Text(lang.short).tag(lang)
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .frame(width: 156)
-                .help("Language you want the translation in")
             }
-
-            if state.sourceLanguage == .auto, let detected = state.detectedLanguage {
-                Text("Detected \(detected.name). Change From if this is wrong.")
-                    .font(.caption2)
-                    .foregroundStyle(accent)
-            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(width: 156)
+            .help("Language you want the translation in")
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 10)
