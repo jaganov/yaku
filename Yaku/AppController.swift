@@ -36,6 +36,8 @@ final class AppController {
             AppState.shared.statusMessage =
                 "Screen Recording is off. Capture once to allow it, or open it from the menu."
         }
+
+        AppState.shared.refreshOzekAvailability()
     }
 
     func openTypeMode() {
@@ -121,11 +123,13 @@ final class AppController {
         ResultWindowController.shared.show()
 
         do {
+            let started = Date()
             let text = try await VisionOCR.recognizeText(
                 in: image,
                 languages: state.ocrLanguages
             )
-            state.finishRecognizing(text)
+            let seconds = Date().timeIntervalSince(started)
+            state.finishRecognizing(text, durationSeconds: seconds)
         } catch {
             state.fail(error.localizedDescription)
         }

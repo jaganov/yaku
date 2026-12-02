@@ -16,7 +16,9 @@ struct ResultPanel: View {
             languageRow
             banner
             Divider().opacity(0.4)
-            content
+            ScrollView {
+                content
+            }
             Divider().opacity(0.4)
             footer
             if state.showHistory {
@@ -39,11 +41,13 @@ struct ResultPanel: View {
                 return
             }
             do {
+                let started = Date()
                 try await session.prepareTranslation()
                 let response = try await session.translate(text)
+                let seconds = Date().timeIntervalSince(started)
                 await MainActor.run {
                     guard state.translationNonce == nonce else { return }
-                    state.applyTranslation(response.targetText)
+                    state.applyTranslation(response.targetText, durationSeconds: seconds)
                 }
             } catch {
                 await MainActor.run {
@@ -57,6 +61,18 @@ struct ResultPanel: View {
         }
         .onChange(of: state.sourceLanguage) { _, _ in
             retranslateIfNeeded()
+        }
+        .sheet(isPresented: Binding(
+            get: { state.showSettings },
+            set: { state.showSettings = $0 }
+        )) {
+            SettingsSheet(state: state)
+        }
+        .sheet(isPresented: Binding(
+            get: { state.showAbout },
+            set: { state.showAbout = $0 }
+        )) {
+            AboutSheet(state: state)
         }
     }
 
@@ -75,6 +91,18 @@ struct ResultPanel: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
+            Button {
+                state.showSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.secondary)
+                    .frame(width: 22, height: 22)
+                    .background(Color.primary.opacity(0.06), in: Circle())
+            }
+            .buttonStyle(.plain)
+            .help("Settings")
+
             Button(action: onClose) {
                 Image(systemName: "xmark")
                     .font(.system(size: 11, weight: .semibold))
@@ -154,17 +182,80 @@ struct ResultPanel: View {
     }
 
     private var content: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 12) {
             if showsPipeline {
                 pipeline
             }
-            if let image = state.previewImage {
-                previewCard(image)
+            if let timing = state.stageTimingLine {
+                Text(timing)
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
             }
-            sourceBlock
-            translationBlock
+
+            if state.previewImage != nil {
+                CollapsibleSection(
+                    title: state.phase == .reading ? "Screenshot · reading" : "Screenshot",
+                    symbol: "viewfinder",
+                    isExpanded: state.isShotExpanded,
+                    onToggle: { state.toggleShotExpanded() }
+                ) {
+                    if let image = state.previewImage {
+                        previewCard(image)
+                    }
+                }
+            }
+
+            CollapsibleSection(
+                title: state.panelMode == .type ? "From · your text" : "From · recognized",
+                symbol: "text.alignleft",
+                isExpanded: state.isSourceExpanded,
+                badge: sourceBadge,
+                metric: ocrMetric,
+                onToggle: { state.toggleSourceExpanded() }
+            ) {
+                sourceEditor
+            }
+
+            CollapsibleSection(
+                title: "Apple Translate · \(state.targetLanguage.short)",
+                symbol: "character.bubble",
+                isExpanded: state.isAppleExpanded,
+                badge: state.phase == .translating ? "…" : nil,
+                metric: appleMetric,
+                onToggle: { state.toggleAppleExpanded() }
+            ) {
+                appleTranslationBody
+            }
+
+            if state.ozekAvailable {
+                llmSection
+            }
         }
         .padding(16)
+        .animation(.smooth(duration: 0.28), value: state.phase)
+        .animation(.smooth(duration: 0.28), value: state.isShotExpanded)
+        .animation(.smooth(duration: 0.28), value: state.isSourceExpanded)
+        .animation(.smooth(duration: 0.28), value: state.isAppleExpanded)
+        .animation(.smooth(duration: 0.28), value: state.llmSectionExpanded)
+    }
+
+    private var sourceBadge: String? {
+        let trimmed = state.sourceText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return nil }
+        if state.isSourceExpanded { return nil }
+        return String(trimmed.prefix(42)) + (trimmed.count > 42 ? "…" : "")
+    }
+
+    private var ocrMetric: String? {
+        guard state.panelMode == .capture, let seconds = state.ocrSeconds else { return nil }
+        return String(format: "%.2fs", seconds)
+    }
+
+    private var appleMetric: String? {
+        if state.phase == .translating { return "…" }
+        guard let seconds = state.appleSeconds else { return nil }
+        return String(format: "%.2fs", seconds)
     }
 
     private var showsPipeline: Bool {
@@ -211,14 +302,14 @@ struct ResultPanel: View {
             Image(nsImage: image)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-                .frame(maxWidth: .infinity, maxHeight: 140)
+                .frame(maxWidth: .infinity, maxHeight: state.phase == .reading ? 220 : 150)
 
             if state.phase == .reading {
                 ScanLine()
             }
         }
         .frame(maxWidth: .infinity)
-        .frame(minHeight: 72, maxHeight: 150)
+        .frame(minHeight: state.phase == .reading ? 120 : 72)
         .background(Color.black.opacity(0.88))
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(alignment: .bottomLeading) {
@@ -234,15 +325,11 @@ struct ResultPanel: View {
                 .strokeBorder(state.phase == .reading ? accent.opacity(0.8) : Color.primary.opacity(0.08), lineWidth: state.phase == .reading ? 2 : 1)
         )
         .id(state.previewToken)
-        .transition(.opacity.combined(with: .scale(scale: 0.98)))
     }
 
-    private var sourceBlock: some View {
+    private var sourceEditor: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text(state.panelMode == .type ? "Your text" : "Recognized text")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
                 Spacer()
                 Button("Clear") { state.clearAll() }
                     .buttonStyle(.borderless)
@@ -280,16 +367,13 @@ struct ResultPanel: View {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
             )
-            .frame(minHeight: 108)
+            .frame(minHeight: 120)
         }
     }
 
-    private var translationBlock: some View {
+    private var appleTranslationBody: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("Translation · \(state.targetLanguage.name)")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
                 Spacer()
                 Button("Copy") { copy(state.translatedText) }
                     .buttonStyle(.borderless)
@@ -322,13 +406,157 @@ struct ResultPanel: View {
                     .background(state.translatedText.isEmpty ? Color.clear : Color(nsColor: .windowBackgroundColor).opacity(0.35))
                 }
             }
-            .frame(minHeight: 108)
+            .frame(minHeight: 120)
             .background(accent.opacity(0.07), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .strokeBorder(accent.opacity(state.phase == .translating ? 0.7 : 0.18), lineWidth: state.phase == .translating ? 2 : 1)
             )
         }
+    }
+
+    private var llmSection: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Button {
+                state.llmSectionExpanded.toggle()
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .rotationEffect(.degrees(state.llmSectionExpanded ? 90 : 0))
+                    Image(systemName: "cpu")
+                        .font(.caption)
+                    Text("Ozek / llm-jp (optional)")
+                        .font(.caption.weight(.semibold))
+                    Spacer()
+                    if state.isLLMRunning {
+                        ProgressView().controlSize(.mini)
+                    } else if let metrics = state.llmMetrics {
+                        Text(String(format: "%.2fs", metrics.wallSeconds))
+                            .font(.caption2.monospacedDigit().weight(.medium))
+                            .foregroundStyle(ok)
+                    } else {
+                        Text("compare")
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                    }
+                }
+                .foregroundStyle(.secondary)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            if state.llmSectionExpanded {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Optional compare. Change model / URL in Settings.")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+
+                    HStack(spacing: 8) {
+                        Text(state.selectedOzekModel?.label ?? "No model")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                        Spacer()
+                        Button {
+                            state.requestLLMTranslation()
+                        } label: {
+                            Label(
+                                state.isLLMRunning ? "Running…" : "Translate with Ozek",
+                                systemImage: "play.fill"
+                            )
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.secondary)
+                        .disabled(
+                            state.isLLMRunning
+                                || state.selectedOzekModel == nil
+                                || state.sourceText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                        )
+                    }
+
+                    if let error = state.llmError {
+                        Label(error, systemImage: "exclamationmark.triangle.fill")
+                            .font(.caption)
+                            .foregroundStyle(.red)
+                    }
+
+                    if state.isLLMRunning {
+                        HStack(spacing: 8) {
+                            ProgressView().controlSize(.small)
+                            Text("Waiting on \(state.selectedOzekModel?.label ?? "Ozek")…")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        ShimmerLines()
+                    }
+
+                    if !state.llmText.isEmpty {
+                        HStack {
+                            Text("LLM translation · \(state.targetLanguage.short)")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            Spacer()
+                            Button("Copy") { copy(state.llmText) }
+                                .buttonStyle(.borderless)
+                        }
+                        ScrollView {
+                            Text(state.llmText)
+                                .font(.body)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .textSelection(.enabled)
+                                .padding(10)
+                        }
+                        .frame(minHeight: 90, maxHeight: 180)
+                        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                    }
+
+                    if let metrics = state.llmMetrics {
+                        metricsGrid(metrics)
+                    }
+                }
+                .padding(.top, 10)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .padding(12)
+        .background(Color.primary.opacity(0.03), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(Color.primary.opacity(0.08), lineWidth: 1)
+        )
+    }
+
+    private func metricsGrid(_ metrics: OzekMetrics) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Metrics")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 6) {
+                metricCell("Wall", String(format: "%.2fs", metrics.wallSeconds))
+                metricCell("TTFT", String(format: "%.2fs", metrics.ttftSeconds))
+                metricCell("Prompt tok", "\(metrics.promptTokens)")
+                metricCell("Completion tok", "\(metrics.completionTokens)")
+                metricCell("Decode", String(format: "%.1f tok/s", metrics.decodeTps))
+                metricCell("Peak mem", String(format: "%.2f GB", metrics.peakMemoryGB))
+                metricCell("Client RTT", String(format: "%.2fs", metrics.clientSeconds))
+                metricCell("Model", metrics.model.split(separator: "/").last.map(String.init) ?? metrics.model)
+            }
+        }
+        .padding(10)
+        .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+    }
+
+    private func metricCell(_ title: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+            Text(value)
+                .font(.caption.weight(.semibold))
+                .lineLimit(2)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var footer: some View {
@@ -352,11 +580,19 @@ struct ResultPanel: View {
             }
             .keyboardShortcut("n", modifiers: .command)
 
-            Button(state.panelMode == .type ? "Translate" : "Re-translate") {
+            Button {
                 state.requestTranslation()
+            } label: {
+                HStack(spacing: 6) {
+                    Text(state.panelMode == .type ? "Translate" : "Re-translate")
+                    Text("⌘↩")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.85))
+                }
             }
             .keyboardShortcut(.return, modifiers: .command)
             .buttonStyle(.borderedProminent)
+            .help("Translate · ⌘↩")
             .disabled(state.sourceText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || state.phase == .translating)
         }
         .padding(.horizontal, 16)
@@ -401,7 +637,7 @@ struct ResultPanel: View {
     }
 
     private var isWorking: Bool {
-        state.phase == .reading || state.phase == .translating || state.phase == .selecting
+        state.phase == .reading || state.phase == .translating || state.phase == .selecting || state.isLLMRunning
     }
 
     private var bannerSymbol: String {
@@ -416,6 +652,7 @@ struct ResultPanel: View {
     }
 
     private var bannerColor: Color {
+        if state.isLLMRunning { return .secondary }
         switch state.phase {
         case .idle: return .secondary
         case .selecting: return .blue
@@ -473,6 +710,52 @@ struct ResultPanel: View {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
         state.noteCopied()
+    }
+}
+
+private struct CollapsibleSection<Content: View>: View {
+    let title: String
+    let symbol: String
+    let isExpanded: Bool
+    var badge: String? = nil
+    var metric: String? = nil
+    let onToggle: () -> Void
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Button(action: onToggle) {
+                HStack(spacing: 8) {
+                    Image(systemName: "chevron.right")
+                        .font(.caption.weight(.bold))
+                        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                    Image(systemName: symbol)
+                        .font(.caption)
+                    Text(title)
+                        .font(.caption.weight(.semibold))
+                    if let badge, !isExpanded {
+                        Text(badge)
+                            .font(.caption2)
+                            .foregroundStyle(.tertiary)
+                            .lineLimit(1)
+                    }
+                    Spacer()
+                    if let metric {
+                        Text(metric)
+                            .font(.caption2.monospacedDigit().weight(.medium))
+                            .foregroundStyle(.tertiary)
+                    }
+                }
+                .foregroundStyle(.secondary)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+
+            if isExpanded {
+                content()
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
     }
 }
 

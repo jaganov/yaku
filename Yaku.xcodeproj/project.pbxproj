@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		083915FFC92C43915B8F2AEB /* SettingsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = D30FD507C832D16ED664EB2F /* SettingsViews.swift */; };
 		0B19FCED07D7F1908D290780 /* VisionOCR.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ECF4C7D428141C5C019272B /* VisionOCR.swift */; };
 		1022626CE4C312B406BDEAD2 /* ScreenPermission.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAE22E53B8C719C6B7C19027 /* ScreenPermission.swift */; };
 		168B6DFA50C59C5518F80589 /* StatusBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1F25E981FC2FA76296FD891 /* StatusBarController.swift */; };
@@ -20,12 +21,14 @@
 		B57516F2ACBB96ACFBA64B8B /* ScreenCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFC47E39AF5E29BE392075C8 /* ScreenCaptureService.swift */; };
 		B9256673438A75E8A1343D1E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B3C7F5DE84199CFBB1E76E20 /* Assets.xcassets */; };
 		D42A65D3A0DBD7D93DBFE387 /* YakuApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BAED5E8478D5556CC8193AB /* YakuApp.swift */; };
+		D44AA3B04C3679B8B1FE4A7A /* OzekClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA86AD6F9536B7735532168 /* OzekClient.swift */; };
 		F76AD54A95B379D7AC71F036 /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61C68804F9371934A6D4690 /* Brand.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		18D4B61A5B8745DEE04F3401 /* Yaku.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Yaku.entitlements; sourceTree = "<group>"; };
 		3BAED5E8478D5556CC8193AB /* YakuApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YakuApp.swift; sourceTree = "<group>"; };
+		3CA86AD6F9536B7735532168 /* OzekClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OzekClient.swift; sourceTree = "<group>"; };
 		465BAC649552E352E7441FB7 /* LaunchAtLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLogin.swift; sourceTree = "<group>"; };
 		490109623C37F1B66B82EAB0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		4C7788653FBA4B1DBD7F44C0 /* ResultPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultPanel.swift; sourceTree = "<group>"; };
@@ -39,6 +42,7 @@
 		CE63073383F81B0A4A5F6316 /* AppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppController.swift; sourceTree = "<group>"; };
 		CFC47E39AF5E29BE392075C8 /* ScreenCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureService.swift; sourceTree = "<group>"; };
 		D1F25E981FC2FA76296FD891 /* StatusBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBarController.swift; sourceTree = "<group>"; };
+		D30FD507C832D16ED664EB2F /* SettingsViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViews.swift; sourceTree = "<group>"; };
 		D67B4D00253C3F21688B2D0F /* ResultWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultWindowController.swift; sourceTree = "<group>"; };
 		DAE22E53B8C719C6B7C19027 /* ScreenPermission.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenPermission.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -50,6 +54,14 @@
 				66082C020E984223DB546E1D /* Yaku */,
 				E1EB43A0B2D13ECED86C717C /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		351C94D38CE2E1AFA6E1C965 /* Translation */ = {
+			isa = PBXGroup;
+			children = (
+				3CA86AD6F9536B7735532168 /* OzekClient.swift */,
+			);
+			path = Translation;
 			sourceTree = "<group>";
 		};
 		3D3A98EDEC7E45E3EB48FF4C /* OCR */ = {
@@ -74,6 +86,7 @@
 				DB275DF2E750DE4DB25CA304 /* Capture */,
 				4224B183B5A98078086A58DF /* Hotkey */,
 				3D3A98EDEC7E45E3EB48FF4C /* OCR */,
+				351C94D38CE2E1AFA6E1C965 /* Translation */,
 				BC658C5B9B54447D7B2FE11E /* UI */,
 				CE63073383F81B0A4A5F6316 /* AppController.swift */,
 				C187634773E209B3D77A6930 /* AppState.swift */,
@@ -92,6 +105,7 @@
 			children = (
 				4C7788653FBA4B1DBD7F44C0 /* ResultPanel.swift */,
 				D67B4D00253C3F21688B2D0F /* ResultWindowController.swift */,
+				D30FD507C832D16ED664EB2F /* SettingsViews.swift */,
 				D1F25E981FC2FA76296FD891 /* StatusBarController.swift */,
 			);
 			path = UI;
@@ -146,7 +160,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					B97B31D252B75F59030329B6 = {
-						DevelopmentTeam = B2APCW67VN;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -191,11 +204,13 @@
 				F76AD54A95B379D7AC71F036 /* Brand.swift in Sources */,
 				6C96807490D4BB2B1D89E503 /* HotkeyManager.swift in Sources */,
 				90855F9181293F9E0FEFB2CF /* LaunchAtLogin.swift in Sources */,
+				D44AA3B04C3679B8B1FE4A7A /* OzekClient.swift in Sources */,
 				A52FD303EC97B94FEF873B64 /* RegionSelector.swift in Sources */,
 				3D97683ACB22FD874AC68193 /* ResultPanel.swift in Sources */,
 				8E7662DC2FDD3215CD6F32EE /* ResultWindowController.swift in Sources */,
 				B57516F2ACBB96ACFBA64B8B /* ScreenCaptureService.swift in Sources */,
 				1022626CE4C312B406BDEAD2 /* ScreenPermission.swift in Sources */,
+				083915FFC92C43915B8F2AEB /* SettingsViews.swift in Sources */,
 				168B6DFA50C59C5518F80589 /* StatusBarController.swift in Sources */,
 				0B19FCED07D7F1908D290780 /* VisionOCR.swift in Sources */,
 				D42A65D3A0DBD7D93DBFE387 /* YakuApp.swift in Sources */,
@@ -275,13 +290,12 @@
 				CODE_SIGN_ENTITLEMENTS = Yaku/Yaku.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B2APCW67VN;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Yaku/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = jp.jgv.carahub.yaku;
 				PRODUCT_NAME = Yaku;
 				SDKROOT = macosx;
@@ -352,13 +366,12 @@
 				CODE_SIGN_ENTITLEMENTS = Yaku/Yaku.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = B2APCW67VN;
+				CURRENT_PROJECT_VERSION = 2;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Yaku/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 0.1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = jp.jgv.carahub.yaku;
 				PRODUCT_NAME = Yaku;
 				SDKROOT = macosx;

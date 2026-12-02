@@ -1,12 +1,13 @@
 import AppKit
 
 @MainActor
-final class StatusBarController {
+final class StatusBarController: NSObject {
     private var statusItem: NSStatusItem?
     private weak var appController: AppController?
 
     init(appController: AppController) {
         self.appController = appController
+        super.init()
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let button = item.button {
             if let image = NSImage(named: "MenuBarIcon") {
@@ -17,17 +18,32 @@ final class StatusBarController {
                 button.image = Self.fallbackMenuBarImage()
             }
             button.toolTip = "\(Brand.name) · \(Brand.reading)"
+            button.target = self
+            button.action = #selector(statusItemClicked(_:))
+            button.sendAction(on: [.leftMouseUp, .rightMouseUp])
         }
-        item.menu = buildMenu()
         statusItem = item
     }
 
     func rebuildMenu() {
-        statusItem?.menu = buildMenu()
+        // Menu is attached just-in-time on click.
+    }
+
+    private func popUpMenu() {
+        guard let item = statusItem, let button = item.button else { return }
+        let menu = buildMenu()
+        item.menu = menu
+        button.performClick(nil)
+        item.menu = nil
     }
 
     private func buildMenu() -> NSMenu {
         let menu = NSMenu()
+
+        menu.addItem(withTitle: "Show Window", action: #selector(showResult), keyEquivalent: "")
+            .target = self
+
+        menu.addItem(.separator())
 
         let capture = menu.addItem(withTitle: "Capture & Translate", action: #selector(capture), keyEquivalent: "t")
         capture.keyEquivalentModifierMask = [.control, .option, .command]
@@ -38,8 +54,6 @@ final class StatusBarController {
         typeItem.target = self
 
         menu.addItem(withTitle: "Translate Clipboard Image", action: #selector(fromClipboard), keyEquivalent: "")
-            .target = self
-        menu.addItem(withTitle: "Show Window", action: #selector(showResult), keyEquivalent: "")
             .target = self
 
         let permissionTitle = ScreenPermission.isGranted
@@ -74,7 +88,14 @@ final class StatusBarController {
 
         menu.addItem(.separator())
 
-        let hotkeys = NSMenuItem(title: "⌃⌥⌘T Capture · ⌃⌥⌘Y Type", action: nil, keyEquivalent: "")
+        menu.addItem(withTitle: "Settings…", action: #selector(openSettings), keyEquivalent: ",")
+            .target = self
+        menu.addItem(withTitle: "About \(Brand.name)", action: #selector(openAbout), keyEquivalent: "")
+            .target = self
+
+        menu.addItem(.separator())
+
+        let hotkeys = NSMenuItem(title: "⌃⌥⌘T Capture · ⌃⌥⌘Y Type · ⌘↩ Translate", action: nil, keyEquivalent: "")
         hotkeys.isEnabled = false
         menu.addItem(hotkeys)
 
@@ -83,6 +104,10 @@ final class StatusBarController {
             .target = self
 
         return menu
+    }
+
+    @objc private func statusItemClicked(_ sender: NSStatusBarButton) {
+        popUpMenu()
     }
 
     @objc private func capture() {
@@ -105,16 +130,24 @@ final class StatusBarController {
         appController?.checkScreenPermission()
     }
 
+    @objc private func openSettings() {
+        AppState.shared.showSettings = true
+        ResultWindowController.shared.show(nearMouse: false)
+    }
+
+    @objc private func openAbout() {
+        AppState.shared.showAbout = true
+        ResultWindowController.shared.show(nearMouse: false)
+    }
+
     @objc private func setLanguage(_ sender: NSMenuItem) {
         guard let raw = sender.representedObject as? String,
               let lang = TextLanguage(rawValue: raw) else { return }
         AppState.shared.targetLanguage = lang
-        rebuildMenu()
     }
 
     @objc private func toggleAutoCopy() {
         AppState.shared.autoCopyTranslation.toggle()
-        rebuildMenu()
     }
 
     @objc private func toggleLaunchAtLogin() {
@@ -123,7 +156,6 @@ final class StatusBarController {
             AppState.shared.fail("Could not update Login Items. Check System Settings → General → Login Items.")
             ResultWindowController.shared.show(nearMouse: false)
         }
-        rebuildMenu()
     }
 
     @objc private func quit() {

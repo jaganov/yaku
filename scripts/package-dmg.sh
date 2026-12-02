@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Build a Release Yaku.app and wrap it in a drag-to-Applications DMG under dist/.
-# For people who want to try the app without opening Xcode.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
+# shellcheck source=/dev/null
+source "$ROOT/scripts/_codesign.sh"
 
-IDENTITY="Apple Development: andeniel@gmail.com (Q3VR9PTGNG)"
 ENTITLEMENTS="$ROOT/Yaku/Yaku.entitlements"
 APP_NAME="Yaku"
 VERSION="0.1.0"
@@ -26,6 +26,8 @@ if ! command -v xcodegen >/dev/null 2>&1; then
   echo "xcodegen is required: brew install xcodegen" >&2
   exit 1
 fi
+
+IDENTITY="$(resolve_codesign_identity)"
 
 echo "==> Generating project"
 xcodegen generate
@@ -48,18 +50,7 @@ if [[ ! -d "$APP_BUILD" ]]; then
 fi
 
 echo "==> Signing"
-while IFS= read -r -d '' bin; do
-  codesign --force --sign "$IDENTITY" \
-    --entitlements "$ENTITLEMENTS" \
-    --options runtime \
-    "$bin"
-done < <(find "$APP_BUILD/Contents" -type f \( -name '*.dylib' -o -perm -111 \) -print0)
-codesign --force --sign "$IDENTITY" \
-  --identifier jp.jgv.carahub.yaku \
-  --entitlements "$ENTITLEMENTS" \
-  --options runtime \
-  "$APP_BUILD"
-codesign --verify --verbose=2 "$APP_BUILD"
+sign_app_bundle "$APP_BUILD" "$IDENTITY" "$ENTITLEMENTS"
 
 echo "==> Staging DMG"
 rm -rf "$DIST"
@@ -91,7 +82,6 @@ hdiutil create \
   "$DIST/$DMG_NAME"
 
 rm -rf "$STAGE"
-# Keep Release .app out of Spotlight duplicates; DMG is the artifact.
 rm -rf "$ROOT/build"
 
 echo "Done: $DIST/$DMG_NAME"

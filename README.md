@@ -40,7 +40,9 @@ Then drag **Yaku** into Applications, enable Screen Recording, quit and reopen. 
 - **Clipboard image** — translate an image already on the pasteboard
 - **Live status** — Shot → Read → Translate, with a banner for every step
 - **Languages** — From / To are explicit (JA / EN / RU)
-- **Local-first / offline** — no API keys, no account, no network calls for translate
+- **Local-first / offline** — Apple Translate by default; no API keys, no account
+- **Stage timings** — OCR, Apple Translate, and optional Ozek latency
+- **Optional Ozek compare** — appears only when a local `ozek-server` is reachable; configure model / URL in Settings
 
 ## Stack
 
